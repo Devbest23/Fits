@@ -33,7 +33,7 @@ await scan('Ayuda', '/ayuda')
 await scan('Admin login', '/admin/login')
 
 await page.goto(`${base}/admin/login`)
-await page.getByRole('button', { name: 'Rellenar clave' }).click()
+await page.locator('#admin-password').fill('fits2026')
 await page.getByRole('button', { name: 'Entrar al panel' }).click()
 await page.waitForURL(`${base}/admin`)
 await scan('Admin dashboard', '/admin')
@@ -51,6 +51,9 @@ const mobileResults = await new AxeBuilder({ page: mobile })
 console.log(`\nHome mobile: ${mobileResults.violations.length} violations`)
 for (const violation of mobileResults.violations) {
   console.log(`- [${violation.impact}] ${violation.id}: ${violation.help}`)
+  for (const node of violation.nodes.slice(0, 4)) {
+    console.log(`    ${node.target.join(' ')}`)
+  }
 }
 
 await browser.close()

@@ -6,7 +6,10 @@ export function whatsappUrl(phone: string, message: string) {
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`
 }
 
-export function buildOrderMessage(lines: OrderLine[]) {
+export function buildOrderMessage(
+  lines: OrderLine[],
+  details?: { name?: string; cityState?: string; note?: string },
+) {
   const body = lines
     .map((line) => {
       const variant =
@@ -19,7 +22,16 @@ export function buildOrderMessage(lines: OrderLine[]) {
 
   const total = lines.reduce((sum, line) => sum + line.lineTotal, 0)
 
-  return `Hola FITS. Quiero confirmar este pedido:\n\n${body}\n\nTotal: ${formatPrice(total)}\n\nPedido generado desde la demo de la tienda.`
+  const customerDetails = [
+    details?.name ? `Nombre: ${details.name}` : null,
+    details?.cityState ? `Ciudad/estado: ${details.cityState}` : null,
+    details?.note ? `Nota: ${details.note}` : null,
+  ]
+    .filter(Boolean)
+    .join('\n')
+  const contact = customerDetails ? `\n\n${customerDetails}` : ''
+
+  return `Hola FITS. Quiero confirmar este pedido:\n\n${body}\n\nTotal estimado: ${formatPrice(total)}${contact}\n\nEl stock y el costo del envío se confirman por WhatsApp.`
 }
 
 export function buildProductInquiry(product: Product) {

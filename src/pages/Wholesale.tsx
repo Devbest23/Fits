@@ -172,7 +172,7 @@ export function Wholesale() {
                 Packs publicados.
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-2">
-                Solo aparecen aquí los packs que la dueña publicó. Cada precio corresponde
+                Aquí aparecen los packs publicados en el catálogo. Cada precio corresponde
                 al paquete completo.
               </p>
             </div>
@@ -257,7 +257,7 @@ export function Wholesale() {
               </p>
               <ul className="mt-5 space-y-2">
                 {[
-                  'Atención directa con la dueña',
+                  'Atención directa con FITS',
                   'Precios por volumen',
                   'Coordinación de envío por WhatsApp',
                 ].map((item) => (

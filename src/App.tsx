@@ -5,7 +5,6 @@ import { PageLoader } from './components/layout/PageLoader'
 import { PublicLayout } from './components/layout/PublicLayout'
 import { ScrollToTop } from './components/layout/ScrollToTop'
 import { ToastProvider } from './components/ui/Toast'
-import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
 
 const Shop = lazy(() => import('./pages/Shop').then((module) => ({ default: module.Shop })))
@@ -47,7 +46,7 @@ export default function App() {
         <Suspense fallback={<PageLoader />}>
           <Routes>
             <Route element={<PublicLayout />}>
-              <Route index element={<Home />} />
+              <Route index element={<Shop />} />
               <Route path="tienda" element={<Shop />} />
               <Route path="mayor" element={<Wholesale />} />
               <Route path="producto/:slug" element={<ProductPage />} />

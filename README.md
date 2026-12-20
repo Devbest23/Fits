@@ -1,6 +1,6 @@
-# FITS · Storefront + panel de la dueña
+# FITS · Tienda deportiva
 
-Prototipo principal de la nueva tienda de FITS: storefront al detal, catálogo al mayor y panel privado para que la dueña cargue y publique productos. Esta versión reemplaza la web anterior y ahora vive en la raíz del repositorio (ya no hay carpeta `demo/`).
+Tienda de FITS con catálogo al detal, catálogo al mayor y una zona privada de gestión de productos. La página inicial abre directamente el catálogo; conserva la marca, el logo y los colores de FITS.
 
 > Es una **demo funcional**: el catálogo, los ajustes y el carrito se guardan en el navegador. Todavía no usa una base de datos real. El siguiente paso, después del visto bueno, es conectar la API.
 
@@ -13,17 +13,16 @@ npm run dev
 
 Abre la URL que muestra Vite (normalmente `http://localhost:5173`).
 
-### Acceso al panel
+### Gestión de la tienda
 
-- Ruta: `/admin/login`
-- Clave de demostración: `fits2026`
-
-También puedes entrar desde el enlace **“Probar el panel de la dueña”** del aviso superior o desde el pie de página.
+- Ruta privada: `/admin/login`
+- La tienda pública no muestra enlaces al área de administración.
+- La sesión de demostración se guarda solo en la sesión actual del navegador.
 
 ## Flujo para revisar
 
-1. Entra a **Tienda** y confirma que se ven los productos publicados.
-2. Entra al **panel de la dueña** con la clave demo.
+1. Abre la tienda y confirma que se ven los productos publicados.
+2. Entra a la zona de gestión mediante su ruta privada.
 3. Crea un producto:
    - Nombre, categoría, descripción.
    - Tipo: **Al detal** o **Al mayor**.
@@ -45,9 +44,9 @@ También puedes entrar desde el enlace **“Probar el panel de la dueña”** de
 - Solo se muestran los productos con estado **Publicado**.
 - Búsqueda, filtros por categoría, talla y ofertas.
 - Carrito persistente en `localStorage`.
-- Checkout por WhatsApp con resumen de productos, tallas, packs y total.
-- Panel de administración con:
-  - Login de demostración.
+- Checkout por WhatsApp con nombre obligatorio, ciudad/estado y nota opcionales, productos, tallas y total estimado.
+- Zona privada de administración con:
+  - Acceso con sesión temporal de demostración.
   - Resumen de productos publicados, borradores y stock bajo.
   - Crear, editar, publicar, despublicar y eliminar productos.
   - Carga de imágenes con compresión en el navegador.
@@ -58,8 +57,8 @@ También puedes entrar desde el enlace **“Probar el panel de la dueña”** de
 
 ## Qué es simulado o queda pendiente
 
-- **Autenticación real**: la clave está en el código y la sesión vive en el navegador. En producción debe validarse en una API con contraseña hasheada y cookie `HttpOnly`.
-- **Persistencia**: el catálogo está en `localStorage`; cada navegador tiene su propia copia. Las clientas no verán los productos creados por la dueña en otro dispositivo hasta conectar el backend.
+- **Autenticación real**: el acceso actual es solo una protección de interfaz de demostración; el código del cliente y el almacenamiento local no protegen datos. Antes de usar información real, la autenticación, las sesiones y todos los permisos deben validarse en un servidor, con contraseñas hasheadas y cookies `HttpOnly`.
+- **Persistencia**: el catálogo está en `localStorage`; cada navegador tiene su propia copia. Las clientas no verán los productos creados en otro dispositivo hasta conectar el backend.
 - **Subida de imágenes**: se guardan como data URL en el navegador para la demo. En producción deben subirse a la API o a un almacenamiento de objetos.
 - **Publicación**: en la demo, publicar cambia el estado local. En producción, el catálogo publicado debe reconstruirse o servirse desde la API.
 - **WhatsApp, correo, redes, dominio, país, moneda, envíos, devoluciones y razón social**: son placeholders. Están marcados para reemplazar antes de publicar.

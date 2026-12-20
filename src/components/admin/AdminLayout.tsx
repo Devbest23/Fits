@@ -69,7 +69,7 @@ export function AdminLayout() {
           >
             <Menu className="h-5 w-5" aria-hidden="true" />
           </button>
-          <p className="font-display text-sm font-semibold">Panel de la dueña</p>
+          <p className="font-display text-sm font-semibold">Gestión de tienda</p>
           <Link
             to="/"
             className="flex h-10 w-10 items-center justify-center rounded-full text-foreground hover:bg-surface-strong"
@@ -127,7 +127,7 @@ function SidebarContent({
 
       <div className="px-5 py-5">
         <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-primary-soft/70">
-          Panel de la dueña
+          FITS · Administración
         </p>
         <p className="mt-1 text-sm font-semibold text-white">Gestiona tu tienda</p>
       </div>

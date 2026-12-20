@@ -84,7 +84,7 @@ export function AdminDashboard() {
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-primary">
-            Panel de la dueña
+            Administración FITS
           </p>
           <h1 className="mt-2 font-display text-3xl font-semibold tracking-[-0.04em] md:text-4xl">
             Resumen de tu tienda.

@@ -94,7 +94,7 @@ export function CartPage() {
           </h1>
           <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
             Añade tus esenciales favoritos y coordina el pedido por WhatsApp. Solo
-            mostramos productos publicados por la dueña.
+            mostramos productos disponibles.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Link to="/tienda" className={buttonVariants({ variant: 'primary' })}>
@@ -298,18 +298,6 @@ export function CartPage() {
                 Se abrirá WhatsApp con el resumen. Allí confirmas dirección, envío y forma
                 de pago.
               </p>
-              <div className="mt-4 rounded-md bg-surface-muted p-3">
-                <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
-                  Número de la demo
-                </p>
-                <p className="mt-1 text-xs text-muted-2">{site.whatsappDisplay}</p>
-                <Link
-                  to="/admin/login"
-                  className="mt-2 inline-block text-[11px] font-semibold text-primary underline underline-offset-2"
-                >
-                  Cambiar en el panel de la dueña
-                </Link>
-              </div>
             </div>
           </aside>
         </div>

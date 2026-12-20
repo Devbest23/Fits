@@ -1,13 +1,13 @@
-import { ArrowLeft, Eye, EyeOff, LockKeyhole, ShieldCheck, Sparkles } from 'lucide-react'
+import { ArrowLeft, Eye, EyeOff, LockKeyhole, ShieldCheck } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { Button } from '../../components/ui/Button'
 import { Input, Label } from '../../components/ui/Field'
 import { usePageTitle } from '../../lib/usePageTitle'
-import { DEMO_PASSWORD, useAuth } from '../../store/auth'
+import { useAuth } from '../../store/auth'
 
 export function AdminLogin() {
-  usePageTitle('Panel de la dueña')
+  usePageTitle('Acceso administrativo')
   const isAuthenticated = useAuth((state) => state.isAuthenticated)
   const login = useAuth((state) => state.login)
   const navigate = useNavigate()
@@ -28,7 +28,7 @@ export function AdminLogin() {
       return
     }
     if (!login(password)) {
-      setError('La clave no es correcta. Revisa el dato de la demo.')
+      setError('La clave no es correcta. Inténtalo de nuevo.')
       return
     }
     navigate('/admin', { replace: true })
@@ -52,7 +52,7 @@ export function AdminLogin() {
 
         <div className="relative max-w-lg">
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-primary-soft">
-            Panel de administración
+            Administración FITS
           </p>
           <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.02] tracking-[-0.04em] lg:text-5xl">
             Tú publicas. La tienda muestra.
@@ -108,8 +108,7 @@ export function AdminLogin() {
               Entrar al panel
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">
-              Acceso exclusivo para la dueña de la tienda. Aquí se cargan y publican los
-              productos.
+              Acceso privado para gestionar productos, inventario y los datos de la tienda.
             </p>
 
             <form className="mt-6" onSubmit={handleSubmit} noValidate>
@@ -148,7 +147,7 @@ export function AdminLogin() {
                 </p>
               ) : (
                 <p id="password-hint" className="mt-2 text-xs text-muted">
-                  Demo: usa la clave temporal para revisar el flujo.
+                  Esta sesión se cerrará al terminar de usar el navegador.
                 </p>
               )}
 
@@ -157,30 +156,9 @@ export function AdminLogin() {
               </Button>
             </form>
 
-            <div className="mt-5 rounded-md border border-primary/15 bg-primary-soft/70 p-3.5">
-              <div className="flex items-center gap-2">
-                <Sparkles className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-primary">
-                  Acceso de demostración
-                </p>
-              </div>
-              <div className="mt-2 flex items-center justify-between gap-3">
-                <code className="rounded bg-surface px-2 py-1 font-mono text-xs text-foreground">
-                  {DEMO_PASSWORD}
-                </code>
-                <button
-                  type="button"
-                  onClick={() => setPassword(DEMO_PASSWORD)}
-                  className="text-xs font-semibold text-primary underline underline-offset-2"
-                >
-                  Rellenar clave
-                </button>
-              </div>
-            </div>
-
             <p className="mt-5 text-center text-[11px] leading-relaxed text-muted">
-              Esta demo no es segura para producción. La versión final usará autenticación
-              con contraseña hasheada y sesión en la API.
+              Acceso local de demostración. Antes de publicar, la autenticación y los
+              permisos deben validarse en un servidor.
             </p>
           </div>
 

@@ -104,7 +104,7 @@ export function Help() {
                 <AccordionItem value="stock">
                   <AccordionTrigger>¿Por qué no veo un producto que vi antes?</AccordionTrigger>
                   <AccordionContent>
-                    La tienda muestra únicamente los productos publicados por la dueña. Si
+                    La tienda muestra únicamente los productos disponibles. Si
                     un producto se despublica o se agota, deja de estar disponible para
                     comprar.
                   </AccordionContent>
@@ -249,8 +249,8 @@ export function Help() {
                   Nota de la demo
                 </p>
                 <p className="mt-1 text-[11px] leading-relaxed text-muted-2">
-                  El WhatsApp, correo y políticas son placeholders. La dueña podrá
-                  actualizarlos desde el panel antes de publicar.
+                  El WhatsApp, correo y políticas son datos de demostración. Se pueden
+                  actualizar desde el área administrativa antes de publicar.
                 </p>
               </div>
             </div>

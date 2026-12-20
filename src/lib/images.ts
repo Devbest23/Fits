@@ -1,7 +1,7 @@
 /**
  * WHY: en GitHub Pages la demo puede vivir en /Fits/. Las rutas absolutas
  * de las imágenes deben respetar `import.meta.env.BASE_URL`.
- * Las imágenes subidas por la dueña son data URLs y se devuelven tal cual.
+ * Las imágenes subidas desde administración son data URLs y se devuelven tal cual.
  */
 export function resolveImage(src: string) {
   if (!src) return `${import.meta.env.BASE_URL}img/fits-logo.png`

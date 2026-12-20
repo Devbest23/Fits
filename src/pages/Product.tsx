@@ -386,8 +386,8 @@ function ProductUnavailable() {
         Este producto no está disponible.
       </h1>
       <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
-        Puede que la dueña lo haya despublicado o que el enlace ya no exista. Solo se
-        pueden comprar los productos publicados desde el panel.
+        Puede que ya no esté disponible o que el enlace haya cambiado. Solo se pueden
+        comprar los productos publicados en el catálogo.
       </p>
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
         <Link to="/tienda" className={buttonVariants({ variant: 'primary' })}>

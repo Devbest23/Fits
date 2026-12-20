@@ -5,7 +5,6 @@ import { cn } from '../../lib/cn'
 import { discountPercent, formatPrice } from '../../lib/format'
 import { resolveImage } from '../../lib/images'
 import { useCart } from '../../store/cart'
-import { useUI } from '../../store/ui'
 import type { Product } from '../../types'
 import { Badge } from '../ui/Badge'
 import { Button } from '../ui/Button'
@@ -16,7 +15,6 @@ export function ProductCard({ product, priority = false }: { product: Product; p
   const [quickAddOpen, setQuickAddOpen] = useState(false)
   const [selectedSize, setSelectedSize] = useState<string | null>(null)
   const addItem = useCart((state) => state.addItem)
-  const openCart = useUI((state) => state.openCart)
   const { toast } = useToast()
 
   const discount = discountPercent(product.price, product.compareAtPrice)
@@ -32,7 +30,6 @@ export function ProductCard({ product, priority = false }: { product: Product; p
     })
     setQuickAddOpen(false)
     setSelectedSize(null)
-    openCart()
   }
 
   function handleQuickAdd() {
@@ -60,8 +57,8 @@ export function ProductCard({ product, priority = false }: { product: Product; p
 
   return (
     <>
-      <article className="group flex h-full flex-col">
-        <div className="relative overflow-hidden rounded-lg border border-border-subtle bg-surface-strong">
+      <article className="group flex h-full flex-col rounded-xl border border-border-subtle bg-surface p-2.5 transition-shadow hover:shadow-md sm:p-3">
+        <div className="relative overflow-hidden rounded-lg bg-surface-muted">
           <Link
             to={`/producto/${product.slug}`}
             className="block aspect-[4/5] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
@@ -90,7 +87,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
             type="button"
             onClick={handleQuickAdd}
             className={cn(
-              'absolute bottom-3 right-3 flex h-11 w-11 items-center justify-center rounded-full bg-primary text-white shadow-md transition-all hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:translate-y-1 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100',
+              'absolute bottom-3 right-3 flex h-11 w-11 items-center justify-center rounded-full bg-primary text-white shadow-md transition-all hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2',
               soldOut && 'bg-muted text-white hover:bg-muted',
             )}
             aria-label={soldOut ? `${product.name} agotado` : `Añadir ${product.name} al carrito`}
@@ -103,7 +100,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
           </button>
         </div>
 
-        <div className="flex flex-1 flex-col pt-3.5">
+        <div className="flex flex-1 flex-col px-0.5 pb-1 pt-3">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
@@ -166,9 +163,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
               <div>
                 <p className="text-sm font-semibold">{product.name}</p>
                 <p className="mt-1 font-mono text-sm text-primary">{formatPrice(product.price)}</p>
-                <p className="mt-1 text-xs text-muted">
-                  {product.stock} disponibles · Imagen de referencia
-                </p>
+                <p className="mt-1 text-xs text-muted">{product.stock} disponibles</p>
               </div>
             </div>
 

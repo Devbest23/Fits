@@ -1,4 +1,4 @@
-import { ArrowUpRight, AtSign, LockKeyhole, MessageCircle } from 'lucide-react'
+import { ArrowUpRight, AtSign, MessageCircle } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { LOGO_SRC } from '../../lib/images'
 import { whatsappUrl } from '../../lib/order'
@@ -94,13 +94,6 @@ export function Footer() {
               Instagram
               <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
             </a>
-            <Link
-              to="/admin/login"
-              className="inline-flex items-center gap-1.5 font-medium text-primary transition-colors hover:text-primary-hover"
-            >
-              <LockKeyhole className="h-3.5 w-3.5" aria-hidden="true" />
-              Panel de la dueña
-            </Link>
           </div>
         </div>
       </div>

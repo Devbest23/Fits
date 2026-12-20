@@ -158,9 +158,6 @@ export function CartDrawer() {
                 >
                   Ver carrito completo
                 </Link>
-                <p className="mt-3 text-center font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
-                  Demo · número configurable en el panel
-                </p>
               </div>
             </>
           )}

@@ -1,14 +1,13 @@
 import { Dialog, DialogTrigger } from '@radix-ui/react-dialog'
-import { Menu, Search, ShoppingBag, Sparkles } from 'lucide-react'
+import { Menu, Search, ShoppingBag } from 'lucide-react'
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { LOGO_SRC } from '../../lib/images'
 import { cn } from '../../lib/cn'
 import { useCartCount } from '../../store/cart'
 import { useUI } from '../../store/ui'
-import { useSite } from '../../store/site'
 import { DialogContent as StyledDialogContent } from '../ui/Dialog'
-import { Button, buttonVariants } from '../ui/Button'
+import { Button } from '../ui/Button'
 
 const navItems = [
   { label: 'Tienda', to: '/tienda' },
@@ -19,19 +18,8 @@ const navItems = [
 export function Header() {
   const cartCount = useCartCount()
   const openCart = useUI((state) => state.openCart)
-  const announcement = useSite((state) => state.announcement)
-
   return (
     <>
-      <div className="border-b border-primary/10 bg-primary text-white">
-        <div className="container-fits flex min-h-9 items-center justify-center gap-2 py-2 text-center">
-          <Sparkles className="h-3.5 w-3.5 text-primary-soft-2" aria-hidden="true" />
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-primary-soft">
-            {announcement}
-          </p>
-        </div>
-      </div>
-
       <header className="sticky top-0 z-40 border-b border-border-subtle bg-background/95 backdrop-blur">
         <div className="container-fits flex h-16 items-center justify-between gap-3 md:h-[72px]">
           <div className="flex items-center gap-1 md:hidden">
@@ -126,22 +114,6 @@ function MobileMenu() {
               </NavLink>
             ))}
           </nav>
-
-          <div className="mt-8 rounded-lg bg-surface-muted p-4">
-            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
-              Panel de la dueña
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-muted-2">
-              Solo la dueña puede cargar y publicar productos.
-            </p>
-            <Link
-              to="/admin/login"
-              onClick={() => setOpen(false)}
-              className={cn(buttonVariants({ variant: 'primary', size: 'sm' }), 'mt-3 w-full')}
-            >
-              Entrar al panel
-            </Link>
-          </div>
 
           <Button
             variant="ghost"
